@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy a Smartphone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 8px 12px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Smartphone Purchase Checker</h2>
+  <p>Smartphone Cost: <strong>₹30,000</strong></p>
+
+  <label for="amount">Enter your account balance:</label>
+  <input type="number" id="amount" placeholder="Enter amount" />
+  <button onclick="checkPurchase()">Check</button>
+
+  <p id="result"></p>
+  <p id="result1"></p>
+
+  <script>
+    function checkPurchase() {
+      const phonePrice = 30000;
+      const userAmount = Number(document.getElementById("amount").value);
+      const result = document.getElementById("result");
+      const result1 = document.getElementById("result1");
+      if (userAmount >= phonePrice) {
+        result.textContent = "✅ I can buy the phone";
+        result.style.color = "green";
+
+      } else {
+        result.textContent = "❌ I can't buy the phone";
+        result.style.color = "red";
+        result1.textContent = `You need extra ${phonePrice-userAmount}`;
+
+      }
+    }
+  </script>
+</body>
+</html>
